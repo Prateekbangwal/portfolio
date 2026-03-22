@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prateek Bangwal — Senior AI ML Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #f4f4f0;
+      --surface:   #ffffff;
+      --surface2:  #eeecea;
+      --border:    #d8d5d0;
+      --accent:    #1a3a5c;
+      --accent2:   #c8873a;
+      --text:      #1c1c1c;
+      --muted:     #5a5a5a;
+      --light:     #888;
+      --tag-bg:    #e8f0f8;
+      --tag-text:  #1a3a5c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(244,244,240,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 5% 5rem;
+      gap: 4rem;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero-bio {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.85;
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.75rem 1.8rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-solid { background: var(--accent); color: #fff; }
+    .btn-solid:hover { background: #0f2540; transform: translateY(-2px); }
+    .btn-border { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+    .btn-border:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .stat-box {
+      background: var(--bg);
+      padding: 2rem 1.75rem;
+    }
+    .stat-box.dark { background: var(--accent); }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .stat-box.dark .stat-num { color: #fff; }
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .stat-box.dark .stat-label { color: rgba(255,255,255,0.6); }
+    .stat-desc {
+      font-size: 0.8rem;
+      color: var(--light);
+      margin-top: 0.4rem;
+    }
+    .stat-box.dark .stat-desc { color: rgba(255,255,255,0.5); }
+
+    /* SECTIONS */
+    section { padding: 5rem 5%; }
+    .sec-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .sec-label::after {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 2px;
+      background: var(--accent2);
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ABOUT */
+    #about { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+    .about-facts {
+      border: 1px solid var(--border);
+    }
+    .fact {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .fact:last-child { border-bottom: none; }
+    .fact-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.25rem;
+    }
+    .fact-value {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* SKILLS */
+    #skills { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .skill-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 20px rgba(26,58,92,0.09);
+      transform: translateY(-3px);
+    }
+    .skill-icon { font-size: 1.35rem; margin-bottom: 0.75rem; }
+    .skill-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* EXPERIENCE */
+    #experience { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2.5rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-period {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.3rem;
+    }
+    .exp-company { font-size: 0.84rem; color: var(--muted); }
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .exp-bullets li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.7;
+    }
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-size: 0.62rem;
+      top: 0.32rem;
+    }
+
+    /* PROJECTS */
+    #projects { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .proj-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 24px rgba(26,58,92,0.1);
+      transform: translateY(-4px);
+    }
+    .proj-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0.1;
+      line-height: 1;
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+    }
+    .proj-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      padding-right: 2.5rem;
+      line-height: 1.4;
+    }
+    .proj-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.78;
+      flex: 1;
+    }
+    .proj-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    /* CONTACT */
+    #contact { background: var(--accent); }
+    #contact .sec-label { color: rgba(255,255,255,0.55); }
+    #contact .sec-label::after { background: rgba(255,255,255,0.25); }
+    #contact h2 { color: #fff; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-intro p {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.98rem;
+      line-height: 1.85;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 0.9rem; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 1.1rem 1.4rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,0.14); transform: translateX(4px); }
+    .cl-icon {
+      font-size: 1rem;
+      width: 1.75rem;
+      text-align: center;
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+    .cl-label {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+    .cl-val {
+      display: block;
+      font-size: 0.88rem;
+      color: #fff;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0d1e30;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; padding-top: 6rem; }
+      .hero-stats { grid-template-columns: repeat(4, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      section { padding: 3.5rem 4%; }
+      #hero { padding: 6rem 4% 3rem; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Prateek Bangwal</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Senior AI ML Engineer</div>
+    <h1>Prateek<br/><em>Bangwal</em></h1>
+    <p class="hero-bio">
+      Data Scientist with 7 years of experience, including 4 years in CPG/FMCG analytics. I build trade promotion optimizers, GenAI agents, and scalable data pipelines — turning messy, real-world data into decisions that matter.
+    </p>
+    <div class="hero-actions">
+      <a href="#experience" class="btn btn-solid">View Experience</a>
+      <a href="#contact" class="btn btn-border">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-box">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Years Experience</div>
+      <div class="stat-desc">ML, GenAI & Data Engineering</div>
+    </div>
+    <div class="stat-box dark">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Years CPG/FMCG</div>
+      <div class="stat-desc">Trade Promotion & Retail Analytics</div>
+    </div>
+    <div class="stat-box dark">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Production Projects</div>
+      <div class="stat-desc">Shipped end-to-end</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Certifications</div>
+      <div class="stat-desc">Databricks GenAI </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label fade-in">01 — About</div>
+  <h2 class="fade-in">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>I'm a Senior AI ML Engineer at Tiger Analytics with 7 years of experience, including 4 years specializing in CPG/FMCG analytics. My current work centers on Trade Promotion Optimization for the India secondary sales market — building the optimizer, the data infrastructure behind it, and the AI agents that power it.</p>
+      <p>I work across the full stack of data science: from designing BigQuery data marts and SQL pipelines to building LangGraph-based AI agents and interactive business simulators. I care about work that ships — productionized, reliable, and actually used by the teams it was built for.</p>
+    </div>
+    <div class="about-facts fade-in">
+      <div class="fact">
+        <div class="fact-label">Current Role</div>
+        <div class="fact-value">Senior AI ML Engineer — Tiger Analytics</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Domain Focus</div>
+        <div class="fact-value">CPG / FMCG · Trade Promotion Optimization</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Core Stack</div>
+        <div class="fact-value">Python · SQL · BigQuery · LangGraph · GenAI</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Certifications</div>
+        <div class="fact-value">Databricks GenAI Associate </div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Location</div>
+        <div class="fact-value">India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label fade-in">02 — Skills</div>
+  <h2 class="fade-in">What I Work With</h2>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🐍</div>
+      <h3>Languages & Data</h3>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">pandas</span>
+        <span class="tag">SQL</span>
+        <span class="tag">BigQuery</span>
+        <span class="tag">NumPy</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🤖</div>
+      <h3>Machine Learning</h3>
+      <div class="tags">
+        <span class="tag">GLMNET Lasso</span>
+        <span class="tag">Prophet</span>
+        <span class="tag">LMER</span>
+        <span class="tag">Linear / Logistic Regression</span>
+        <span class="tag">Bayesian ML</span>
+        <span class="tag">Rolling Window Regression</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">✨</div>
+      <h3>GenAI & Agents</h3>
+      <div class="tags">
+        <span class="tag">LangGraph</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">RAG</span>
+        <span class="tag">ChromaDB</span>
+        <span class="tag">Agentic AI</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">☁️</div>
+      <h3>Cloud & Data Engineering</h3>
+      <div class="tags">
+        <span class="tag">Google BigQuery</span>
+        <span class="tag">GCP</span>
+        <span class="tag">Data Mart Design</span>
+        <span class="tag">Pipeline Automation</span>
+        <span class="tag">ETL</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📦</div>
+      <h3>CPG / FMCG Domain</h3>
+      <div class="tags">
+        <span class="tag">Trade Promotion Optimization</span>
+        <span class="tag">Sell-through Analysis</span>
+        <span class="tag">MMM</span>
+        <span class="tag">Elasticity Modeling</span>
+        <span class="tag">Retailer Analytics</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🛠️</div>
+      <h3>Tools & Workflow</h3>
+      <div class="tags">
+        <span class="tag">VS Code</span>
+        <span class="tag">Git</span>
+        <span class="tag">Databricks</span>
+        <span class="tag">Miniconda</span>
+        <span class="tag">Excel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label fade-in">03 — Experience</div>
+  <h2 class="fade-in">Work History</h2>
+
+  <div class="exp-item fade-in">
+    <div>
+      <div class="exp-period">Current</div>
+      <div class="exp-company">Tiger Analytics</div>
+    </div>
+    <div>
+      <div class="exp-role">Senior AI ML Engineer</div>
+      <ul class="exp-bullets">
+        <li>Leading the end-to-end build of a Trade Promotion Optimizer for secondary sales in the India market — optimizing promotional spend across distributor-retailer networks to maximize sell-through for a leading global FMCG brand</li>
+        <li>Built a LangGraph-based Rollback Analyst Agent that automates root-cause analysis of promotional underperformance, replacing hours of manual analyst investigation</li>
+        <li>Designed an Elasticity & Profit Simulator (LMER backend) enabling business users to model real-time promo and pricing impact on sales and profitability</li>
+        <li>Architected a harmonized data mart in BigQuery (landing → staging → mart) across 7 data sources with sell-through as spine, and SQL gross-to-net reconciliation pipelines</li>
+        <li>Productionized one-click reporting pipelines (BigQuery SQL + Python) that cut analyst report turnaround from 2 days to near-instant</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item fade-in">
+    <div>
+      <div class="exp-period">Prior Experience</div>
+      <div class="exp-company">US CPG Client Engagement</div>
+    </div>
+    <div>
+      <div class="exp-role">Data Scientist — CPG Analytics</div>
+      <ul class="exp-bullets">
+        <li>Built end-to-end Marketing Mix Models using GLMNET Lasso regression and Prophet-based trend decomposition with price, ACV, merch ACVs, and seasonality features</li>
+        <li>Developed a model evaluation module supporting train/test split and overall R²/MAPE modes, with coefficient contribution analysis for promotional lift estimation</li>
+        <li>Processed store-level distance matrices using the Haversine formula across 2,500+ stores and 242K+ CBGs for store-level targeting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label fade-in">04 — Projects</div>
+  <h2 class="fade-in">Work I'm Proud Of</h2>
+  <div class="projects-grid">
+
+    <div class="proj-card fade-in">
+      <span class="proj-num">01</span>
+      <h3>Trade Promotion Optimizer</h3>
+      <p>End-to-end optimizer for secondary sales in India — allocating promotional spend across distributor-retailer networks to maximize sell-through. Backed by a harmonized BigQuery data mart (7 sources, partitioned tables, 15 QC checks) and gross-to-net SQL reconciliation pipelines.</p>
+      <div class="proj-stack">
+        <span class="tag">BigQuery</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Optimization</span><span class="tag">Data Modeling</span>
+      </div>
+    </div>
+
+    <div class="proj-card fade-in">
+      <span class="proj-num">02</span>
+      <h3>Rollback Analyst Agent</h3>
+      <p>LangGraph-based agentic AI tool that automates rollback analysis for trade promotions. The agent traces root causes of promotional underperformance through a multi-step reasoning loop — replacing hours of manual investigation with instant, structured insight.</p>
+      <div class="proj-stack">
+        <span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">GenAI</span><span class="tag">Python</span><span class="tag">Agentic AI</span>
+      </div>
+    </div>
+
+    <div class="proj-card fade-in">
+      <span class="proj-num">03</span>
+      <h3>Next Best Action — Store Visit Optimizer</h3>
+      <p>Optimization engine for field sales reps, planning store visits intelligently across the distributor-retailer network. Prioritizes stores by sales potential, promotion windows, and coverage gaps to ensure every field visit drives maximum sell-through impact.</p>
+      <div class="proj-stack">
+        <span class="tag">Python</span><span class="tag">Optimization</span><span class="tag">BigQuery</span><span class="tag">CPG Analytics</span>
+      </div>
+    </div>
+
+    <div class="proj-card fade-in">
+      <span class="proj-num">04</span>
+      <h3>Elasticity & Profit Simulator</h3>
+      <p>Interactive business simulator backed by an LMER elasticity model. Business users adjust promotional depths and pricing in a frontend UI and instantly see impact on sales volume and profitability — putting model output directly in non-technical hands.</p>
+      <div class="proj-stack">
+        <span class="tag">LMER</span><span class="tag">Python</span><span class="tag">Elasticity Modeling</span><span class="tag">Interactive UI</span><span class="tag">BigQuery</span>
+      </div>
+    </div>
+
+    <div class="proj-card fade-in">
+      <span class="proj-num">05</span>
+      <h3>One-Click Reporting Pipeline</h3>
+      <p>Productionized BigQuery SQL + Python pipelines behind a single frontend button. Multiple business-critical reports that previously took 2 analyst-days each now generate instantly on demand — fully automated, at scale, with no manual intervention.</p>
+      <div class="proj-stack">
+        <span class="tag">BigQuery</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Pipeline Automation</span><span class="tag">Frontend</span>
+      </div>
+    </div>
+
+    <div class="proj-card fade-in">
+      <span class="proj-num">06</span>
+      <h3>Marketing Mix Modeling</h3>
+      <p>End-to-end MMM for a US CPG client using GLMNET Lasso and Prophet. Included a model evaluation module with R²/MAPE modes, Haversine-based store-level distance matrices (2,500+ stores), and coefficient contribution analysis for promotional lift.</p>
+      <div class="proj-stack">
+        <span class="tag">Python</span><span class="tag">GLMNET Lasso</span><span class="tag">Prophet</span><span class="tag">scikit-learn</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label fade-in">05 — Contact</div>
+  <h2 class="fade-in">Let's Connect</h2>
+  <div class="contact-grid">
+    <div class="contact-intro fade-in">
+      <p>Open to senior Data Scientist and AI/ML Engineer roles, and conversations around CPG analytics, trade promotion, and GenAI applications. Feel free to reach out — I'm always happy to talk shop.</p>
+    </div>
+    <div class="contact-links fade-in">
+      <a href="mailto:Prateekbangwal22@gmail.com" class="contact-link">
+        <span class="cl-icon">✉</span>
+        <span>
+          <span class="cl-label">Email</span>
+          <span class="cl-val">Prateekbangwal22@gmail.com</span>
+        </span>
+      </a>
+      <a href="https://www.linkedin.com/in/prateek-bangwal/" target="_blank" class="contact-link">
+        <span class="cl-icon">in</span>
+        <span>
+          <span class="cl-label">LinkedIn</span>
+          <span class="cl-val">linkedin.com/in/prateek-bangwal</span>
+        </span>
+      </a>
+      <a href="https://github.com/Prateekbangwal" target="_blank" class="contact-link">
+        <span class="cl-icon">⌥</span>
+        <span>
+          <span class="cl-label">GitHub</span>
+          <span class="cl-val">github.com/Prateekbangwal</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Prateek Bangwal</p>
+  <p>Senior AI ML Engineer · Tiger Analytics</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
